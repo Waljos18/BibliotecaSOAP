@@ -1,0 +1,201 @@
+{
+	"info": {
+		"_postman_id": "biblioteca-soap-collection",
+		"name": "Biblioteca SOAP - JAX-WS",
+		"description": "Colección de requests SOAP para probar el servicio web BibliotecaWS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Obtener WSDL",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/BibliotecaSOAP-JAXWS/ws/biblioteca?wsdl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"BibliotecaSOAP-JAXWS",
+						"ws",
+						"biblioteca"
+					],
+					"query": [
+						{
+							"key": "wsdl",
+							"value": ""
+						}
+					]
+				},
+				"description": "Obtiene el WSDL del servicio web"
+			}
+		},
+		{
+			"name": "2. buscarLibro",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8"
+					},
+					{
+						"key": "SOAPAction",
+						"value": "buscarLibro"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:soap=\"http://soap.idat.com/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <soap:buscarLibro>\n         <codigoLibro>1001</codigoLibro>\n      </soap:buscarLibro>\n   </soapenv:Body>\n</soapenv:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/BibliotecaSOAP-JAXWS/ws/biblioteca",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"BibliotecaSOAP-JAXWS",
+						"ws",
+						"biblioteca"
+					]
+				},
+				"description": "Busca un libro por su código. Códigos disponibles: 1001, 1002, 1003, 1004"
+			}
+		},
+		{
+			"name": "3. listarLibros",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8"
+					},
+					{
+						"key": "SOAPAction",
+						"value": "listarLibros"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:soap=\"http://soap.idat.com/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <soap:listarLibros/>\n   </soapenv:Body>\n</soapenv:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/BibliotecaSOAP-JAXWS/ws/biblioteca",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"BibliotecaSOAP-JAXWS",
+						"ws",
+						"biblioteca"
+					]
+				},
+				"description": "Lista todos los libros disponibles"
+			}
+		},
+		{
+			"name": "4. realizarPrestamo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8"
+					},
+					{
+						"key": "SOAPAction",
+						"value": "realizarPrestamo"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:soap=\"http://soap.idat.com/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <soap:realizarPrestamo>\n         <codigoEstudiante>20210001</codigoEstudiante>\n         <codigoLibro>1001</codigoLibro>\n      </soap:realizarPrestamo>\n   </soapenv:Body>\n</soapenv:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/BibliotecaSOAP-JAXWS/ws/biblioteca",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"BibliotecaSOAP-JAXWS",
+						"ws",
+						"biblioteca"
+					]
+				},
+				"description": "Realiza un préstamo de libro. Estudiantes: 20210001, 20210002. Libros: 1001-1004"
+			}
+		},
+		{
+			"name": "5. buscarLibro - Error (no existe)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8"
+					},
+					{
+						"key": "SOAPAction",
+						"value": "buscarLibro"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:soap=\"http://soap.idat.com/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <soap:buscarLibro>\n         <codigoLibro>9999</codigoLibro>\n      </soap:buscarLibro>\n   </soapenv:Body>\n</soapenv:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/BibliotecaSOAP-JAXWS/ws/biblioteca",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"BibliotecaSOAP-JAXWS",
+						"ws",
+						"biblioteca"
+					]
+				},
+				"description": "Prueba de error cuando se busca un libro que no existe"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080/BibliotecaSOAP-JAXWS/ws/biblioteca",
+			"type": "string"
+		}
+	]
+}
+
