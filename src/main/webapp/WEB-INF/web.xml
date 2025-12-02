@@ -5,11 +5,19 @@
          http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
          version="3.1">
 
+    <!-- Listeners (deben ir primero) -->
+    <listener>
+        <listener-class>com.sun.xml.ws.transport.http.servlet.WSServletContextListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>com.idat.listener.AppInitializer</listener-class>
+    </listener>
+
     <!-- Configuración SOAP Web Service -->
     <servlet>
         <servlet-name>BibliotecaWS</servlet-name>
         <servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
-        <load-on-startup>1</load-on-startup>
+        <load-on-startup>2</load-on-startup>
     </servlet>
 
     <servlet-mapping>
@@ -25,7 +33,7 @@
             <param-name>javax.ws.rs.Application</param-name>
             <param-value>com.idat.rest.RestApplication</param-value>
         </init-param>
-        <load-on-startup>1</load-on-startup>
+        <load-on-startup>3</load-on-startup>
     </servlet>
 
     <servlet-mapping>
