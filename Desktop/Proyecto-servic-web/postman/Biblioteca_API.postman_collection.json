@@ -1,0 +1,335 @@
+{
+	"info": {
+		"_postman_id": "biblioteca-api-collection",
+		"name": "Biblioteca API - Sistema de Gestión",
+		"description": "Colección de endpoints REST para el Sistema de Gestión de Biblioteca Universitaria",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Autenticación",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"jwt_token\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"jperez\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Libros",
+			"item": [
+				{
+					"name": "Obtener todos los libros",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/libros",
+							"host": ["{{base_url}}"],
+							"path": ["api", "libros"]
+						}
+					}
+				},
+				{
+					"name": "Buscar libros",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/libros/buscar?termino=programación",
+							"host": ["{{base_url}}"],
+							"path": ["api", "libros", "buscar"],
+							"query": [
+								{
+									"key": "termino",
+									"value": "programación"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener libro por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/libros/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "libros", "1"]
+						}
+					}
+				},
+				{
+					"name": "Obtener libro por ISBN",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/libros/isbn/978-0-123456-78-9",
+							"host": ["{{base_url}}"],
+							"path": ["api", "libros", "isbn", "978-0-123456-78-9"]
+						}
+					}
+				},
+				{
+					"name": "Obtener libros disponibles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/libros/disponibles",
+							"host": ["{{base_url}}"],
+							"path": ["api", "libros", "disponibles"]
+						}
+					}
+				},
+				{
+					"name": "Crear libro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"isbn\": \"978-0-111111-11-1\",\n    \"titulo\": \"Nuevo Libro de Prueba\",\n    \"autor\": \"Autor de Prueba\",\n    \"editorial\": \"Editorial de Prueba\",\n    \"anioPublicacion\": 2023,\n    \"categoria\": \"Tecnología\",\n    \"ejemplaresTotales\": 5,\n    \"ejemplaresDisponibles\": 5,\n    \"descripcion\": \"Descripción del libro de prueba\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/libros",
+							"host": ["{{base_url}}"],
+							"path": ["api", "libros"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Usuarios",
+			"item": [
+				{
+					"name": "Registrar usuario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"numeroIdentificacion\": \"9999999999\",\n    \"nombre\": \"Usuario de Prueba\",\n    \"email\": \"prueba@universidad.edu\",\n    \"telefono\": \"3009999999\",\n    \"tipoUsuario\": \"ESTUDIANTE\",\n    \"username\": \"prueba\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/usuarios/registrar",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios", "registrar"]
+						}
+					}
+				},
+				{
+					"name": "Obtener todos los usuarios",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/usuarios",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios"]
+						}
+					}
+				},
+				{
+					"name": "Obtener usuario por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/usuarios/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "usuarios", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Préstamos",
+			"item": [
+				{
+					"name": "Realizar préstamo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/prestamos/realizar?idUsuario=1&idLibro=1&diasPrestamo=15",
+							"host": ["{{base_url}}"],
+							"path": ["api", "prestamos", "realizar"],
+							"query": [
+								{
+									"key": "idUsuario",
+									"value": "1"
+								},
+								{
+									"key": "idLibro",
+									"value": "1"
+								},
+								{
+									"key": "diasPrestamo",
+									"value": "15"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener todos los préstamos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/prestamos",
+							"host": ["{{base_url}}"],
+							"path": ["api", "prestamos"]
+						}
+					}
+				},
+				{
+					"name": "Obtener préstamos por usuario",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/prestamos/usuario/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "prestamos", "usuario", "1"]
+						}
+					}
+				},
+				{
+					"name": "Devolver libro",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/prestamos/1/devolver",
+							"host": ["{{base_url}}"],
+							"path": ["api", "prestamos", "1", "devolver"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080/biblioteca",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
